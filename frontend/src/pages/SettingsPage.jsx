@@ -82,24 +82,24 @@ export function SettingsPage() {
   }
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-lg font-semibold text-slate-100">
+    <div className="space-y-8">
+      <div className="pg-sticker-card p-5">
+        <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#1E293B]">
           Platform Settings &amp; Data Source Control
         </h1>
-        <p className="text-xs text-slate-400">
+        <p className="text-xs font-medium text-[#64748B] mt-0.5">
           Configure hardware vs. demonstration mode, signal-processing thresholds, operator profile, and notification preferences.
         </p>
       </div>
 
       {/* Data Source Mode Card */}
-      <section className="rounded-lg border border-[#1e2d44] bg-[#0f1724] p-4 space-y-4">
+      <section className="pg-sticker-card p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-sm font-semibold text-slate-100">
+            <h2 className="font-display text-xl font-extrabold text-[#1E293B]">
               Telemetry Data Source Mode
             </h2>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs font-medium text-[#64748B]">
               Hardware and demonstration data are stored separately and never mixed.
             </p>
           </div>
@@ -110,21 +110,23 @@ export function SettingsPage() {
           />
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <button
             type="button"
             onClick={() => switchDataSourceMode('hardware')}
-            className={`text-left rounded-lg border p-3.5 transition-colors cursor-pointer ${
+            className={`text-left rounded-2xl border-2 border-[#1E293B] p-4 transition-all cursor-pointer ${
               dataSourceMode === 'hardware'
-                ? 'border-cyan-500/50 bg-cyan-500/10'
-                : 'border-[#1e2d44] bg-[#0b111d] hover:bg-[#152033]'
+                ? 'bg-[#34D399]/30 shadow-[4px_4px_0px_#1E293B]'
+                : 'bg-[#F1F5F9] hover:bg-white'
             }`}
           >
-            <div className="flex items-center gap-2 text-xs font-semibold text-slate-100">
-              <Radio className="h-4 w-4 text-cyan-400" />
+            <div className="flex items-center gap-2.5 font-display text-base font-extrabold text-[#1E293B]">
+              <span className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#1E293B] bg-[#34D399]">
+                <Radio className="h-4 w-4" strokeWidth={2.5} />
+              </span>
               Hardware Mode (ESP32 REST API)
             </div>
-            <p className="text-xs text-slate-400 mt-1">
+            <p className="text-xs font-medium text-[#64748B] mt-2">
               Accepts live HTTP POST payloads from ESP32 devices. Zero fake connection states or simulated values.
             </p>
           </button>
@@ -132,51 +134,53 @@ export function SettingsPage() {
           <button
             type="button"
             onClick={() => switchDataSourceMode('demo')}
-            className={`text-left rounded-lg border p-3.5 transition-colors cursor-pointer ${
+            className={`text-left rounded-2xl border-2 border-[#1E293B] p-4 transition-all cursor-pointer ${
               dataSourceMode === 'demo'
-                ? 'border-sky-500/50 bg-sky-500/10'
-                : 'border-[#1e2d44] bg-[#0b111d] hover:bg-[#152033]'
+                ? 'bg-[#FBBF24]/35 shadow-[4px_4px_0px_#1E293B]'
+                : 'bg-[#F1F5F9] hover:bg-white'
             }`}
           >
-            <div className="flex items-center gap-2 text-xs font-semibold text-slate-100">
-              <FlaskConical className="h-4 w-4 text-sky-400" />
+            <div className="flex items-center gap-2.5 font-display text-base font-extrabold text-[#1E293B]">
+              <span className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#1E293B] bg-[#FBBF24]">
+                <FlaskConical className="h-4 w-4" strokeWidth={2.5} />
+              </span>
               Demonstration Mode (Simulated Readings)
             </div>
-            <p className="text-xs text-slate-400 mt-1">
+            <p className="text-xs font-medium text-[#64748B] mt-2">
               Generates explicitly labelled DEMO DATA streams to test the FFT pipeline, baseline comparisons, and alert triage without physical hardware.
             </p>
           </button>
         </div>
 
         {isDemoMode && (
-          <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#1e2d44]">
+          <div className="flex flex-wrap items-center gap-2.5 pt-3 border-t-2 border-[#E2E8F0]">
             <button
               type="button"
               onClick={() => triggerDemoBatch('normal')}
-              className="rounded-md border border-sky-500/40 bg-sky-500/10 px-3 py-1.5 text-xs font-medium text-sky-200 hover:bg-sky-500/20 cursor-pointer"
+              className="pg-btn-secondary px-4 py-2 text-xs min-h-[44px] cursor-pointer"
             >
               Simulate Normal Batch (DEMO)
             </button>
             <button
               type="button"
               onClick={() => triggerDemoBatch('suspicious')}
-              className="rounded-md border border-amber-500/40 bg-amber-500/15 px-3 py-1.5 text-xs font-medium text-amber-200 hover:bg-amber-500/25 cursor-pointer"
+              className="pg-btn-candy px-4 py-2 text-xs min-h-[44px] cursor-pointer"
             >
               Simulate Suspicious Anomaly (DEMO)
             </button>
             <button
               type="button"
               onClick={() => triggerDemoBatch('uncertain')}
-              className="rounded-md border border-slate-500/40 bg-slate-500/15 px-3 py-1.5 text-xs font-medium text-slate-200 hover:bg-slate-500/25 cursor-pointer"
+              className="pg-btn-secondary px-4 py-2 text-xs min-h-[44px] cursor-pointer"
             >
               Simulate Insufficient Sample (UNCERTAIN)
             </button>
             <button
               type="button"
               onClick={clearDemo}
-              className="inline-flex items-center gap-1.5 rounded-md border border-rose-500/40 bg-rose-500/10 px-3 py-1.5 text-xs font-medium text-rose-200 hover:bg-rose-500/20 cursor-pointer ml-auto"
+              className="pg-btn-secondary inline-flex items-center gap-1.5 px-4 py-2 text-xs min-h-[44px] cursor-pointer ml-auto"
             >
-              <Trash2 className="h-3.5 w-3.5" />
+              <Trash2 className="h-3.5 w-3.5" strokeWidth={2.5} />
               Clear Demo Data
             </button>
           </div>
@@ -185,17 +189,17 @@ export function SettingsPage() {
 
       <form onSubmit={handleSave} className="space-y-6">
         {/* Configurable Signal Processing & Device Parameters */}
-        <section className="rounded-lg border border-[#1e2d44] bg-[#0f1724] p-4 space-y-4">
-          <div>
-            <h2 className="text-sm font-semibold text-slate-100">
+        <section className="pg-sticker-card overflow-hidden">
+          <div className="bg-[#8B5CF6] border-b-2 border-[#1E293B] px-5 py-3 text-white">
+            <h2 className="font-display text-lg font-extrabold">
               Configurable Monitoring &amp; Signal Processing Thresholds
             </h2>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-white/90">
               Thresholds are configurable per deployment and should be calibrated with field testing.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div className="p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <FieldInput
               label="Heartbeat Timeout (sec)"
               type="number"
@@ -250,28 +254,30 @@ export function SettingsPage() {
               onChange={(v) => setForm({ ...form, highpass_cutoff_hz: v })}
             />
             <div className="flex items-end pb-1">
-              <label className="inline-flex items-center gap-2 text-xs text-slate-200 cursor-pointer">
+              <label className="inline-flex items-center gap-2 rounded-xl border-2 border-[#CBD5E1] bg-[#FFFDF5] px-3 py-2 text-xs font-bold text-[#1E293B] cursor-pointer w-full min-h-[42px]">
                 <input
                   type="checkbox"
                   checked={Boolean(form.enable_signal_filter)}
                   onChange={(e) =>
                     setForm({ ...form, enable_signal_filter: e.target.checked })
                   }
-                  className="accent-cyan-400"
+                  className="accent-[#8B5CF6] h-4 w-4"
                 />
-                Enable High-Pass Noise Filter
+                High-Pass Noise Filter
               </label>
             </div>
           </div>
         </section>
 
         {/* Operator Profile & Notification Preferences */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <section className="rounded-lg border border-[#1e2d44] bg-[#0f1724] p-4 space-y-3">
-            <h2 className="text-sm font-semibold text-slate-100">
-              Operator Profile
-            </h2>
-            <div className="space-y-3">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <section className="pg-sticker-card overflow-hidden">
+            <div className="bg-[#F472B6] border-b-2 border-[#1E293B] px-5 py-3 text-white">
+              <h2 className="font-display text-lg font-extrabold">
+                Operator Profile
+              </h2>
+            </div>
+            <div className="p-5 space-y-3">
               <FieldInput
                 label="Operator Name"
                 type="text"
@@ -293,12 +299,14 @@ export function SettingsPage() {
             </div>
           </section>
 
-          <section className="rounded-lg border border-[#1e2d44] bg-[#0f1724] p-4 space-y-3">
-            <h2 className="text-sm font-semibold text-slate-100">
-              Notification Preferences
-            </h2>
-            <div className="space-y-2.5 text-xs text-slate-300">
-              <label className="flex items-center gap-2.5 cursor-pointer">
+          <section className="pg-sticker-card overflow-hidden">
+            <div className="bg-[#FBBF24] border-b-2 border-[#1E293B] px-5 py-3 text-[#1E293B]">
+              <h2 className="font-display text-lg font-extrabold">
+                Notification Preferences
+              </h2>
+            </div>
+            <div className="p-5 space-y-3 text-xs font-medium text-[#1E293B]">
+              <label className="flex items-center gap-3 rounded-xl border-2 border-[#E2E8F0] bg-[#FFFDF5] p-3.5 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={Boolean(form.notify_on_suspicious)}
@@ -308,11 +316,13 @@ export function SettingsPage() {
                       notify_on_suspicious: e.target.checked,
                     })
                   }
-                  className="accent-cyan-400"
+                  className="accent-[#8B5CF6] h-4 w-4"
                 />
-                Highlight Suspicious vibration anomaly alerts immediately
+                <span>
+                  Highlight Suspicious vibration anomaly alerts immediately
+                </span>
               </label>
-              <label className="flex items-center gap-2.5 cursor-pointer">
+              <label className="flex items-center gap-3 rounded-xl border-2 border-[#E2E8F0] bg-[#FFFDF5] p-3.5 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={Boolean(form.notify_on_uncertain)}
@@ -322,9 +332,11 @@ export function SettingsPage() {
                       notify_on_uncertain: e.target.checked,
                     })
                   }
-                  className="accent-cyan-400"
+                  className="accent-[#8B5CF6] h-4 w-4"
                 />
-                Raise notifications for Uncertain / insufficient-data events
+                <span>
+                  Raise notifications for Uncertain / insufficient-data events
+                </span>
               </label>
             </div>
           </section>
@@ -332,14 +344,14 @@ export function SettingsPage() {
 
         {statusMsg && (
           <div
-            className={`rounded-md border px-4 py-2 text-xs flex items-center gap-2 ${
+            className={`rounded-2xl border-2 border-[#1E293B] px-4 py-2.5 text-xs font-bold flex items-center gap-2 pg-pop-shadow ${
               statusMsg.type === 'success'
-                ? 'border-emerald-500/35 bg-emerald-500/10 text-emerald-200'
-                : 'border-rose-500/35 bg-rose-500/10 text-rose-200'
+                ? 'bg-[#34D399]/30 text-[#1E293B]'
+                : 'bg-[#F472B6]/25 text-[#1E293B]'
             }`}
           >
             {statusMsg.type === 'success' && (
-              <CheckCircle2 className="h-4 w-4 shrink-0" />
+              <CheckCircle2 className="h-4 w-4 shrink-0" strokeWidth={2.5} />
             )}
             <span>{statusMsg.text}</span>
           </div>
@@ -349,10 +361,12 @@ export function SettingsPage() {
           <button
             type="submit"
             disabled={saving}
-            className="inline-flex items-center gap-2 rounded-md border border-cyan-500/40 bg-cyan-500/15 px-4 py-2 text-xs font-medium text-cyan-200 hover:bg-cyan-500/25 disabled:opacity-50 cursor-pointer"
+            className="pg-btn-candy inline-flex items-center gap-2 pl-5 pr-3 py-2.5 text-xs min-h-[48px] disabled:opacity-50 cursor-pointer"
           >
-            <Save className="h-4 w-4" />
-            {saving ? 'Saving...' : 'Save Configuration'}
+            <span>{saving ? 'Saving...' : 'Save Configuration'}</span>
+            <span className="flex h-7 w-7 items-center justify-center rounded-full border-2 border-[#1E293B] bg-white text-[#1E293B]">
+              <Save className="h-3.5 w-3.5" strokeWidth={2.5} />
+            </span>
           </button>
         </div>
       </form>
@@ -363,13 +377,15 @@ export function SettingsPage() {
 function FieldInput({ label, type = 'text', step, value, onChange }) {
   return (
     <div>
-      <label className="block text-[11px] text-slate-400 mb-1">{label}</label>
+      <label className="block text-[11px] font-bold uppercase tracking-wide text-[#64748B] mb-1">
+        {label}
+      </label>
       <input
         type={type}
         step={step}
         value={value ?? ''}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full rounded-md border border-[#243652] bg-[#0b111d] px-3 py-1.5 text-xs font-mono text-slate-100 focus:border-cyan-400 focus:outline-none"
+        className="pg-input w-full px-3 py-2 text-xs font-mono font-bold"
       />
     </div>
   )

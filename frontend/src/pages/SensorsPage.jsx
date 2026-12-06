@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Cpu, Plus, CheckCircle2 } from 'lucide-react'
+import { CheckCircle2, Cpu, Plus } from 'lucide-react'
 import { useMonitoring } from '../context/MonitoringContext'
 import { StatusBadge } from '../components/StatusBadge'
 import { EmptyState } from '../components/EmptyState'
@@ -62,32 +62,36 @@ export function SensorsPage() {
   }
 
   return (
-    <div className="space-y-6">
-      <div>
-        <div className="flex items-center gap-2">
-          <h1 className="text-lg font-semibold text-slate-100">
+    <div className="space-y-8">
+      <div className="pg-sticker-card p-5">
+        <div className="flex items-center gap-2.5">
+          <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#1E293B]">
             Sensor Management &amp; Device Registry
           </h1>
           {isDemoMode && <StatusBadge status="DEMO" />}
         </div>
-        <p className="text-xs text-slate-400">
+        <p className="text-xs font-medium text-[#64748B] mt-0.5">
           Device online status is determined strictly by backend heartbeat timeout against received ESP32 payloads.
         </p>
       </div>
 
       {/* Registration Form */}
-      <section className="rounded-lg border border-[#1e2d44] bg-[#0f1724] p-4">
-        <h2 className="text-sm font-semibold text-slate-100 mb-3 flex items-center gap-2">
-          <Plus className="h-4 w-4 text-cyan-400" />
-          Register ESP32 Sensor Node
-        </h2>
+      <section className="pg-sticker-card overflow-hidden">
+        <div className="bg-[#8B5CF6] border-b-2 border-[#1E293B] px-5 py-3 text-white flex items-center gap-2.5">
+          <span className="flex h-7 w-7 items-center justify-center rounded-full border-2 border-[#1E293B] bg-white text-[#1E293B]">
+            <Plus className="h-4 w-4" strokeWidth={2.5} />
+          </span>
+          <h2 className="font-display text-lg font-extrabold">
+            Register ESP32 Sensor Node
+          </h2>
+        </div>
 
         <form
           onSubmit={handleSubmit}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"
+          className="p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
         >
           <div>
-            <label className="block text-[11px] text-slate-400 mb-1">
+            <label className="block text-[11px] font-bold uppercase tracking-wide text-[#64748B] mb-1">
               Device ID *
             </label>
             <input
@@ -96,12 +100,12 @@ export function SensorsPage() {
               placeholder="e.g. AS-001"
               value={form.device_id}
               onChange={(e) => setForm({ ...form, device_id: e.target.value })}
-              className="w-full rounded-md border border-[#243652] bg-[#0b111d] px-3 py-1.5 text-xs font-mono text-slate-100 focus:border-cyan-400 focus:outline-none"
+              className="pg-input w-full px-3 py-2 text-xs font-mono font-bold"
             />
           </div>
 
           <div>
-            <label className="block text-[11px] text-slate-400 mb-1">
+            <label className="block text-[11px] font-bold uppercase tracking-wide text-[#64748B] mb-1">
               Sensor Name *
             </label>
             <input
@@ -110,12 +114,12 @@ export function SensorsPage() {
               placeholder="e.g. Main Valve Piezo A"
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
-              className="w-full rounded-md border border-[#243652] bg-[#0b111d] px-3 py-1.5 text-xs text-slate-100 focus:border-cyan-400 focus:outline-none"
+              className="pg-input w-full px-3 py-2 text-xs font-medium"
             />
           </div>
 
           <div>
-            <label className="block text-[11px] text-slate-400 mb-1">
+            <label className="block text-[11px] font-bold uppercase tracking-wide text-[#64748B] mb-1">
               Associated Pipeline ID *
             </label>
             <input
@@ -127,7 +131,7 @@ export function SensorsPage() {
               onChange={(e) =>
                 setForm({ ...form, pipeline_id: e.target.value })
               }
-              className="w-full rounded-md border border-[#243652] bg-[#0b111d] px-3 py-1.5 text-xs font-mono text-slate-100 focus:border-cyan-400 focus:outline-none"
+              className="pg-input w-full px-3 py-2 text-xs font-mono font-bold"
             />
             <datalist id="pipeline-id-options">
               {pipelines.map((p) => (
@@ -139,7 +143,7 @@ export function SensorsPage() {
           </div>
 
           <div>
-            <label className="block text-[11px] text-slate-400 mb-1">
+            <label className="block text-[11px] font-bold uppercase tracking-wide text-[#64748B] mb-1">
               Sampling Rate (Hz)
             </label>
             <input
@@ -150,12 +154,12 @@ export function SensorsPage() {
               onChange={(e) =>
                 setForm({ ...form, sampling_rate_hz: e.target.value })
               }
-              className="w-full rounded-md border border-[#243652] bg-[#0b111d] px-3 py-1.5 text-xs font-mono text-slate-100 focus:border-cyan-400 focus:outline-none"
+              className="pg-input w-full px-3 py-2 text-xs font-mono font-bold"
             />
           </div>
 
           <div>
-            <label className="block text-[11px] text-slate-400 mb-1">
+            <label className="block text-[11px] font-bold uppercase tracking-wide text-[#64748B] mb-1">
               Signal Unit / Calibration
             </label>
             <select
@@ -167,7 +171,7 @@ export function SensorsPage() {
                   is_calibrated: e.target.value === 'mm/s',
                 })
               }
-              className="w-full rounded-md border border-[#243652] bg-[#0b111d] px-3 py-1.5 text-xs font-mono text-slate-100 focus:border-cyan-400 focus:outline-none"
+              className="pg-input w-full px-3 py-2 text-xs font-mono font-bold"
             >
               <option value="raw_adc_counts">raw_adc_counts (uncalibrated)</option>
               <option value="normalized_voltage">normalized_voltage (uncalibrated)</option>
@@ -176,7 +180,7 @@ export function SensorsPage() {
           </div>
 
           <div>
-            <label className="block text-[11px] text-slate-400 mb-1">
+            <label className="block text-[11px] font-bold uppercase tracking-wide text-[#64748B] mb-1">
               Mounting / Zone Note
             </label>
             <input
@@ -186,12 +190,12 @@ export function SensorsPage() {
               onChange={(e) =>
                 setForm({ ...form, location_description: e.target.value })
               }
-              className="w-full rounded-md border border-[#243652] bg-[#0b111d] px-3 py-1.5 text-xs text-slate-100 focus:border-cyan-400 focus:outline-none"
+              className="pg-input w-full px-3 py-2 text-xs font-medium"
             />
           </div>
 
           <div>
-            <label className="block text-[11px] text-slate-400 mb-1">
+            <label className="block text-[11px] font-bold uppercase tracking-wide text-[#64748B] mb-1">
               Firmware Tag
             </label>
             <input
@@ -200,7 +204,7 @@ export function SensorsPage() {
               onChange={(e) =>
                 setForm({ ...form, firmware_version: e.target.value })
               }
-              className="w-full rounded-md border border-[#243652] bg-[#0b111d] px-3 py-1.5 text-xs font-mono text-slate-100 focus:border-cyan-400 focus:outline-none"
+              className="pg-input w-full px-3 py-2 text-xs font-mono font-bold"
             />
           </div>
 
@@ -208,7 +212,7 @@ export function SensorsPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full rounded-md border border-cyan-500/40 bg-cyan-500/15 px-4 py-1.5 text-xs font-medium text-cyan-200 hover:bg-cyan-500/25 disabled:opacity-50 cursor-pointer"
+              className="pg-btn-candy w-full px-4 py-2 text-xs min-h-[44px] disabled:opacity-50 cursor-pointer"
             >
               {submitting ? 'Registering...' : 'Register Sensor'}
             </button>
@@ -217,14 +221,14 @@ export function SensorsPage() {
 
         {feedback && (
           <div
-            className={`mt-3 rounded border px-3 py-2 text-xs flex items-center gap-2 ${
+            className={`mx-5 mb-5 rounded-xl border-2 border-[#1E293B] px-3.5 py-2.5 text-xs font-bold flex items-center gap-2 ${
               feedback.type === 'success'
-                ? 'border-emerald-500/35 bg-emerald-500/10 text-emerald-200'
-                : 'border-rose-500/35 bg-rose-500/10 text-rose-200'
+                ? 'bg-[#34D399]/30 text-[#1E293B]'
+                : 'bg-[#F472B6]/25 text-[#1E293B]'
             }`}
           >
             {feedback.type === 'success' && (
-              <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
+              <CheckCircle2 className="h-4 w-4 shrink-0" strokeWidth={2.5} />
             )}
             <span>{feedback.message}</span>
           </div>
@@ -232,9 +236,9 @@ export function SensorsPage() {
       </section>
 
       {/* Sensor Table */}
-      <section className="rounded-lg border border-[#1e2d44] bg-[#0f1724] overflow-hidden">
-        <div className="px-4 py-3 border-b border-[#1e2d44] flex items-center justify-between">
-          <h2 className="text-sm font-semibold text-slate-100">
+      <section className="pg-sticker-card overflow-hidden">
+        <div className="px-5 py-3.5 border-b-2 border-[#1E293B] bg-[#FBBF24] flex items-center justify-between">
+          <h2 className="font-display text-lg font-extrabold text-[#1E293B]">
             Registered Sensors ({sensors.length})
           </h2>
         </div>
@@ -250,7 +254,7 @@ export function SensorsPage() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#0b111d] text-[11px] font-mono uppercase tracking-wider text-slate-400 border-b border-[#1e2d44]">
+              <thead className="bg-[#F1F5F9] text-[11px] font-bold uppercase tracking-wider text-[#64748B] border-b-2 border-[#1E293B]">
                 <tr>
                   <th className="px-4 py-3">Device ID</th>
                   <th className="px-4 py-3">Sensor Name</th>
@@ -261,10 +265,10 @@ export function SensorsPage() {
                   <th className="px-4 py-3">Registration Info</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#1e2d44]">
+              <tbody className="divide-y-2 divide-[#E2E8F0]">
                 {sensors.map((sensor) => (
-                  <tr key={sensor.device_id} className="hover:bg-[#152033]/50">
-                    <td className="px-4 py-3 font-mono font-medium text-cyan-300">
+                  <tr key={sensor.device_id} className="hover:bg-[#FFFDF5]">
+                    <td className="px-4 py-3 font-mono font-bold text-[#8B5CF6]">
                       {sensor.device_id}
                       {sensor.data_source === 'demo' && (
                         <div className="mt-1">
@@ -273,14 +277,14 @@ export function SensorsPage() {
                       )}
                     </td>
                     <td className="px-4 py-3">
-                      <div className="font-medium text-slate-200">
+                      <div className="font-bold text-[#1E293B]">
                         {sensor.name}
                       </div>
-                      <div className="text-[11px] text-slate-400">
+                      <div className="text-[11px] text-[#64748B]">
                         {sensor.location_description || 'No mounting note'}
                       </div>
                     </td>
-                    <td className="px-4 py-3 font-mono text-slate-300">
+                    <td className="px-4 py-3 font-mono font-bold text-[#1E293B]">
                       {sensor.pipeline_id}
                     </td>
                     <td className="px-4 py-3">
@@ -293,14 +297,15 @@ export function SensorsPage() {
                             : 'OFFLINE'
                         }
                       />
-                      <div className="text-[11px] text-slate-400 mt-1">
+                      <div className="text-[11px] font-mono text-[#64748B] mt-1">
                         {formatRelativeAge(sensor.last_seen_at)}
                       </div>
                     </td>
                     <td className="px-4 py-3 font-mono tabular-nums">
-                      {sensor.last_rms !== null && sensor.last_rms !== undefined ? (
+                      {sensor.last_rms !== null &&
+                      sensor.last_rms !== undefined ? (
                         <div>
-                          <span className="text-slate-200">
+                          <span className="font-bold text-[#1E293B]">
                             RMS {formatMetric(sensor.last_rms, 4)}
                           </span>
                           <div className="mt-1">
@@ -310,20 +315,20 @@ export function SensorsPage() {
                           </div>
                         </div>
                       ) : (
-                        <span className="text-slate-500">No readings yet</span>
+                        <span className="text-[#64748B]">No readings yet</span>
                       )}
                     </td>
-                    <td className="px-4 py-3 font-mono text-[11px] text-slate-300">
-                      <div>
+                    <td className="px-4 py-3 font-mono text-[11px] text-[#1E293B]">
+                      <div className="font-bold">
                         {sensor.sampling_rate_hz
                           ? `${sensor.sampling_rate_hz} Hz`
                           : 'Unspecified'}
                       </div>
-                      <div className="text-slate-400">
+                      <div className="text-[#64748B]">
                         {formatUnitLabel(sensor.signal_unit)}
                       </div>
                     </td>
-                    <td className="px-4 py-3 text-[11px] text-slate-400">
+                    <td className="px-4 py-3 text-[11px] text-[#64748B]">
                       <div>FW: {sensor.firmware_version || '—'}</div>
                       <div className="font-mono">
                         Reg: {formatTimestamp(sensor.created_at)}

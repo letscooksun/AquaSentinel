@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { Sliders, BookmarkCheck, RefreshCw } from 'lucide-react'
+import { BookmarkCheck, RefreshCw, Sliders } from 'lucide-react'
 import {
   Bar,
   BarChart,
@@ -59,7 +59,9 @@ export function AnalysisPage() {
           window: windowRange,
           data_source: dataSourceMode,
         }),
-        api.getBaseline(activeDeviceId, { data_source: dataSourceMode }).catch(() => null),
+        api
+          .getBaseline(activeDeviceId, { data_source: dataSourceMode })
+          .catch(() => null),
       ])
       setAnalysisData(analysisRes)
       setBaselineData(baselineRes)
@@ -114,16 +116,16 @@ export function AnalysisPage() {
   }, [latest])
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <div className="space-y-8">
+      <div className="pg-sticker-card p-5 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <div className="flex items-center gap-2">
-            <h1 className="text-lg font-semibold text-slate-100">
+          <div className="flex items-center gap-2.5">
+            <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#1E293B]">
               Signal Processing &amp; Baseline Analysis
             </h1>
             {isDemoMode && <StatusBadge status="DEMO" />}
           </div>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs font-medium text-[#64748B] mt-0.5">
             Explainable time-domain statistics, windowed FFT spectrum, and statistical baseline comparisons.
           </p>
         </div>
@@ -132,7 +134,7 @@ export function AnalysisPage() {
           <select
             value={activeDeviceId}
             onChange={(e) => setSelectedDeviceId(e.target.value)}
-            className="rounded-md border border-[#263854] bg-[#0f1724] px-3 py-1.5 text-xs font-mono text-slate-100 focus:border-cyan-400 focus:outline-none"
+            className="pg-input px-3 py-2 text-xs font-mono font-bold"
           >
             {sensors.length === 0 ? (
               <option value="">No sensors</option>
@@ -148,7 +150,7 @@ export function AnalysisPage() {
           <select
             value={windowRange}
             onChange={(e) => setWindowRange(e.target.value)}
-            className="rounded-md border border-[#263854] bg-[#0f1724] px-3 py-1.5 text-xs font-mono text-slate-100 focus:border-cyan-400 focus:outline-none"
+            className="pg-input px-3 py-2 text-xs font-mono font-bold"
           >
             {TIME_WINDOWS.map((w) => (
               <option key={w.value} value={w.value}>
@@ -160,9 +162,9 @@ export function AnalysisPage() {
           <button
             type="button"
             onClick={loadAnalysis}
-            className="inline-flex items-center gap-1.5 rounded-md border border-[#263854] bg-[#0f1724] px-3 py-1.5 text-xs text-slate-200 hover:bg-[#152033] cursor-pointer"
+            className="pg-btn-secondary inline-flex items-center gap-1.5 px-3.5 py-2 text-xs min-h-[44px] cursor-pointer"
           >
-            <RefreshCw className="h-3.5 w-3.5 text-cyan-400" />
+            <RefreshCw className="h-3.5 w-3.5" strokeWidth={2.5} />
             Refresh
           </button>
 
@@ -170,17 +172,19 @@ export function AnalysisPage() {
             <button
               type="button"
               onClick={handleCaptureBaseline}
-              className="inline-flex items-center gap-1.5 rounded-md border border-cyan-500/40 bg-cyan-500/15 px-3 py-1.5 text-xs font-medium text-cyan-200 hover:bg-cyan-500/25 cursor-pointer"
+              className="pg-btn-candy inline-flex items-center gap-2 pl-4 pr-2.5 py-2 text-xs min-h-[44px] cursor-pointer"
             >
-              <BookmarkCheck className="h-3.5 w-3.5" />
-              Set Normal Baseline
+              <span>Set Normal Baseline</span>
+              <span className="flex h-6 w-6 items-center justify-center rounded-full border-2 border-[#1E293B] bg-white text-[#1E293B]">
+                <BookmarkCheck className="h-3.5 w-3.5" strokeWidth={2.5} />
+              </span>
             </button>
           )}
         </div>
       </div>
 
       {captureMessage && (
-        <div className="rounded-md border border-cyan-500/35 bg-cyan-950/30 px-4 py-2 text-xs text-cyan-200">
+        <div className="rounded-2xl border-2 border-[#1E293B] bg-[#34D399]/25 px-4 py-2.5 text-xs font-bold text-[#1E293B] pg-pop-shadow">
           {captureMessage}
         </div>
       )}
@@ -208,162 +212,171 @@ export function AnalysisPage() {
       ) : (
         <>
           {/* Classification & Explainability */}
-          <section className="rounded-lg border border-[#1e2d44] bg-[#0f1724] p-4 space-y-3">
+          <section className="pg-bubble-card border-2 border-[#1E293B] bg-[#1E293B] p-5 text-white shadow-[6px_6px_0px_#8B5CF6] space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2.5">
-                <span className="text-xs font-mono uppercase tracking-wider text-slate-400">
+              <div className="flex items-center gap-3">
+                <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#CBD5E1]">
                   Analysis Classification:
                 </span>
                 <StatusBadge status={latest.classification} size="lg" />
               </div>
-              <span className="text-xs font-mono text-slate-400">
+              <span className="text-xs font-mono font-bold text-[#FBBF24]">
                 Window readings: {analysisData.reading_count} • Latest:{' '}
                 {formatTimestamp(latest.timestamp)}
               </span>
             </div>
-            <p className="text-xs text-slate-200 bg-[#0b111d] border border-[#1e2d44] rounded p-3">
+            <p className="text-xs font-medium text-[#1E293B] bg-[#FFFDF5] border-2 border-[#1E293B] rounded-xl p-3.5">
               {latest.anomaly_explanation ||
                 'Signal features evaluated against active baseline profile.'}
             </p>
           </section>
 
           {/* Raw vs Filtered Signal Chart */}
-          <section className="rounded-lg border border-[#1e2d44] bg-[#0f1724] p-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <section className="pg-sticker-card overflow-hidden">
+            <div className="bg-[#8B5CF6] border-b-2 border-[#1E293B] px-5 py-3 text-white flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h2 className="text-sm font-semibold text-slate-100">
+                <h2 className="font-display text-lg font-extrabold">
                   Raw vs. Filtered Vibration Signal
                 </h2>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-white/90">
                   Unit: {formatUnitLabel(latest.signal_unit)} •{' '}
                   {latest.filter_applied
                     ? `Filter: ${latest.filter_applied}`
                     : 'Filtering disabled or bypassed'}
                 </p>
               </div>
-              <label className="inline-flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
+              <label className="inline-flex items-center gap-2 rounded-full border-2 border-[#1E293B] bg-white px-3.5 py-1.5 text-xs font-bold text-[#1E293B] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={showFiltered}
                   onChange={(e) => setShowFiltered(e.target.checked)}
-                  className="accent-cyan-400"
+                  className="accent-[#8B5CF6] h-4 w-4"
                 />
                 Overlay Filtered Signal
               </label>
             </div>
-            <div className="h-64">
-              <ResponsiveContainer width="100%" height="100%">
-                <LineChart data={waveformChartData}>
-                  <CartesianGrid stroke="#1e2d44" strokeDasharray="3 3" />
-                  <XAxis
-                    dataKey="timeMs"
-                    stroke="#64748b"
-                    tick={{ fontSize: 10, fill: '#94a3b8' }}
-                    unit=" ms"
-                  />
-                  <YAxis
-                    stroke="#64748b"
-                    tick={{ fontSize: 10, fill: '#94a3b8' }}
-                    width={52}
-                  />
-                  <Tooltip
-                    contentStyle={{
-                      backgroundColor: '#0b111d',
-                      borderColor: '#2b3f5e',
-                      fontSize: '11px',
-                    }}
-                  />
-                  <Legend wrapperStyle={{ fontSize: '11px' }} />
-                  <Line
-                    type="monotone"
-                    dataKey="raw"
-                    name="Raw Signal"
-                    stroke="#64748b"
-                    strokeWidth={1.4}
-                    dot={false}
-                    isAnimationActive={false}
-                  />
-                  {showFiltered && latest.filtered_samples?.length > 0 && (
+            <div className="p-4">
+              <div className="h-64 rounded-xl border-2 border-[#E2E8F0] bg-[#FFFDF5] p-2">
+                <ResponsiveContainer width="100%" height="100%">
+                  <LineChart data={waveformChartData}>
+                    <CartesianGrid stroke="#CBD5E1" strokeDasharray="4 4" />
+                    <XAxis
+                      dataKey="timeMs"
+                      stroke="#64748B"
+                      tick={{ fontSize: 10, fill: '#1E293B', fontWeight: 600 }}
+                      unit=" ms"
+                    />
+                    <YAxis
+                      stroke="#64748B"
+                      tick={{ fontSize: 10, fill: '#1E293B', fontWeight: 600 }}
+                      width={52}
+                    />
+                    <Tooltip
+                      contentStyle={{
+                        backgroundColor: '#FFFFFF',
+                        border: '2px solid #1E293B',
+                        borderRadius: '12px',
+                        boxShadow: '4px 4px 0px #1E293B',
+                        fontSize: '11px',
+                      }}
+                    />
+                    <Legend wrapperStyle={{ fontSize: '11px', fontWeight: 700 }} />
                     <Line
                       type="monotone"
-                      dataKey="filtered"
-                      name="Filtered Signal"
-                      stroke="#22d3ee"
-                      strokeWidth={1.8}
+                      dataKey="raw"
+                      name="Raw Signal"
+                      stroke="#94A3B8"
+                      strokeWidth={1.6}
                       dot={false}
                       isAnimationActive={false}
                     />
-                  )}
-                </LineChart>
-              </ResponsiveContainer>
+                    {showFiltered && latest.filtered_samples?.length > 0 && (
+                      <Line
+                        type="monotone"
+                        dataKey="filtered"
+                        name="Filtered Signal"
+                        stroke="#8B5CF6"
+                        strokeWidth={2.5}
+                        dot={false}
+                        isAnimationActive={false}
+                      />
+                    )}
+                  </LineChart>
+                </ResponsiveContainer>
+              </div>
             </div>
           </section>
 
           {/* FFT Spectrum + Baseline Comparison */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <section className="rounded-lg border border-[#1e2d44] bg-[#0f1724] p-4">
-              <div className="mb-3">
-                <h2 className="text-sm font-semibold text-slate-100">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <section className="pg-sticker-featured overflow-hidden">
+              <div className="bg-[#F472B6] border-b-2 border-[#1E293B] px-5 py-3 text-white">
+                <h2 className="font-display text-lg font-extrabold">
                   FFT Frequency Spectrum (Hann Windowed)
                 </h2>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-white/95">
                   Dominant peak:{' '}
-                  <span className="font-mono text-cyan-300">
+                  <span className="font-mono font-bold bg-[#1E293B] text-[#FBBF24] px-2 py-0.5 rounded-full">
                     {formatMetric(latest.features?.dominant_frequency_hz, 2)} Hz
                   </span>{' '}
-                  • Spectral centroid:{' '}
-                  <span className="font-mono text-slate-200">
+                  • Centroid:{' '}
+                  <span className="font-mono font-bold">
                     {formatMetric(latest.features?.spectral_centroid_hz, 2)} Hz
                   </span>
                 </p>
               </div>
-              {fftChartData.length === 0 ? (
-                <EmptyState
-                  title="FFT unavailable"
-                  description="Insufficient samples for FFT calculation."
-                />
-              ) : (
-                <div className="h-60">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={fftChartData}>
-                      <CartesianGrid stroke="#1e2d44" strokeDasharray="3 3" />
-                      <XAxis
-                        dataKey="freqHz"
-                        stroke="#64748b"
-                        tick={{ fontSize: 10, fill: '#94a3b8' }}
-                        unit=" Hz"
-                      />
-                      <YAxis
-                        stroke="#64748b"
-                        tick={{ fontSize: 10, fill: '#94a3b8' }}
-                        width={50}
-                      />
-                      <Tooltip
-                        contentStyle={{
-                          backgroundColor: '#0b111d',
-                          borderColor: '#2b3f5e',
-                          fontSize: '11px',
-                        }}
-                      />
-                      <Bar
-                        dataKey="magnitude"
-                        name="Magnitude"
-                        fill="#22d3ee"
-                        isAnimationActive={false}
-                      />
-                    </BarChart>
-                  </ResponsiveContainer>
-                </div>
-              )}
+              <div className="p-4">
+                {fftChartData.length === 0 ? (
+                  <EmptyState
+                    title="FFT unavailable"
+                    description="Insufficient samples for FFT calculation."
+                  />
+                ) : (
+                  <div className="h-60 rounded-xl border-2 border-[#E2E8F0] bg-[#FFFDF5] p-2">
+                    <ResponsiveContainer width="100%" height="100%">
+                      <BarChart data={fftChartData}>
+                        <CartesianGrid stroke="#CBD5E1" strokeDasharray="4 4" />
+                        <XAxis
+                          dataKey="freqHz"
+                          stroke="#64748B"
+                          tick={{ fontSize: 10, fill: '#1E293B', fontWeight: 600 }}
+                          unit=" Hz"
+                        />
+                        <YAxis
+                          stroke="#64748B"
+                          tick={{ fontSize: 10, fill: '#1E293B', fontWeight: 600 }}
+                          width={50}
+                        />
+                        <Tooltip
+                          contentStyle={{
+                            backgroundColor: '#FFFFFF',
+                            border: '2px solid #1E293B',
+                            borderRadius: '12px',
+                            boxShadow: '4px 4px 0px #1E293B',
+                            fontSize: '11px',
+                          }}
+                        />
+                        <Bar
+                          dataKey="magnitude"
+                          name="Magnitude"
+                          fill="#F472B6"
+                          radius={[4, 4, 0, 0]}
+                          isAnimationActive={false}
+                        />
+                      </BarChart>
+                    </ResponsiveContainer>
+                  </div>
+                )}
+              </div>
             </section>
 
             {/* Statistical Measurements & Baseline Comparison */}
-            <section className="rounded-lg border border-[#1e2d44] bg-[#0f1724] p-4 space-y-4">
-              <div>
-                <h2 className="text-sm font-semibold text-slate-100">
+            <section className="pg-sticker-card overflow-hidden">
+              <div className="bg-[#34D399] border-b-2 border-[#1E293B] px-5 py-3 text-[#1E293B]">
+                <h2 className="font-display text-lg font-extrabold">
                   Statistical Metrics &amp; Baseline Comparison
                 </h2>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs font-medium text-[#1E293B]/80">
                   {baselineData
                     ? `Baseline captured ${formatTimestamp(
                         baselineData.updated_at || baselineData.created_at
@@ -372,7 +385,7 @@ export function AnalysisPage() {
                 </p>
               </div>
 
-              <div className="grid grid-cols-2 gap-2.5 text-xs">
+              <div className="p-4 grid grid-cols-2 gap-3 text-xs">
                 <MetricBox
                   label="Mean"
                   value={formatMetric(latest.features?.mean, 4)}
@@ -429,13 +442,15 @@ export function AnalysisPage() {
 
 function MetricBox({ label, value, baseline }) {
   return (
-    <div className="rounded border border-[#1e2d44] bg-[#0b111d] p-2.5">
-      <div className="text-[11px] text-slate-400">{label}</div>
-      <div className="text-sm font-mono font-semibold text-slate-100 tabular-nums mt-0.5">
+    <div className="rounded-xl border-2 border-[#1E293B] bg-[#FFFDF5] p-3 shadow-[3px_3px_0px_#E2E8F0]">
+      <div className="text-[11px] font-bold uppercase tracking-wide text-[#64748B]">
+        {label}
+      </div>
+      <div className="font-display text-lg font-extrabold text-[#1E293B] tabular-nums mt-0.5">
         {value}
       </div>
       {baseline && (
-        <div className="text-[11px] font-mono text-cyan-400/90 mt-0.5">
+        <div className="text-[11px] font-mono font-bold bg-[#FBBF24] border border-[#1E293B] px-2 py-0.5 rounded-full inline-block mt-1">
           {baseline}
         </div>
       )}

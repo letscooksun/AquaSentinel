@@ -1,4 +1,10 @@
-import { AlertTriangle, FlaskConical, Radio, WifiOff, RefreshCw } from 'lucide-react'
+import {
+  AlertTriangle,
+  FlaskConical,
+  Radio,
+  RefreshCw,
+  WifiOff,
+} from 'lucide-react'
 import { useMonitoring } from '../context/MonitoringContext'
 
 export function DataStateBanner() {
@@ -12,30 +18,34 @@ export function DataStateBanner() {
   } = useMonitoring()
 
   return (
-    <div className="space-y-2 mb-4">
+    <div className="space-y-3 mb-6">
       {isDemoMode ? (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-sky-500/40 bg-sky-950/35 px-4 py-2.5 text-xs text-sky-200">
-          <div className="flex items-center gap-2.5">
-            <FlaskConical className="h-4 w-4 text-sky-400 shrink-0" />
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-[#1E293B] bg-[#FBBF24]/30 px-4 py-3 text-xs text-[#1E293B] pg-pop-shadow">
+          <div className="flex items-center gap-3">
+            <div className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-[#1E293B] bg-[#FBBF24] text-[#1E293B] shrink-0">
+              <FlaskConical className="h-4 w-4" strokeWidth={2.5} />
+            </div>
             <div>
-              <span className="font-mono font-semibold uppercase tracking-wider text-sky-300 mr-2">
+              <span className="font-mono font-bold uppercase tracking-wider bg-[#FBBF24] border-2 border-[#1E293B] text-[#1E293B] px-2.5 py-0.5 rounded-full mr-2">
                 DEMO DATA MODE
               </span>
-              <span className="text-sky-200/90">
+              <span className="font-medium text-[#1E293B]">
                 Displaying simulated vibration streams for engineering evaluation. Simulated records are strictly isolated from ESP32 hardware telemetry.
               </span>
             </div>
           </div>
         </div>
       ) : (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#1e2d44] bg-[#0f1724] px-4 py-2 text-xs text-slate-300">
-          <div className="flex items-center gap-2.5">
-            <Radio className="h-4 w-4 text-cyan-400 shrink-0" />
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-[#1E293B] bg-white px-4 py-2.5 text-xs text-[#1E293B] shadow-[4px_4px_0px_#E2E8F0]">
+          <div className="flex items-center gap-3">
+            <div className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-[#1E293B] bg-[#34D399] text-[#1E293B] shrink-0">
+              <Radio className="h-4 w-4" strokeWidth={2.5} />
+            </div>
             <div>
-              <span className="font-mono font-semibold uppercase tracking-wider text-cyan-300 mr-2">
+              <span className="font-mono font-bold uppercase tracking-wider bg-[#8B5CF6] border-2 border-[#1E293B] text-white px-2.5 py-0.5 rounded-full mr-2">
                 HARDWARE TELEMETRY MODE
               </span>
-              <span className="text-slate-400">
+              <span className="font-medium text-[#64748B]">
                 Awaiting or processing real ESP32 HTTP REST payloads. Anomaly flags indicate unusual vibration patterns requiring independent validation — not confirmed leaks.
               </span>
             </div>
@@ -44,38 +54,47 @@ export function DataStateBanner() {
       )}
 
       {wsStatus !== 'connected' && (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-amber-500/30 bg-amber-950/25 px-4 py-2 text-xs text-amber-200">
-          <div className="flex items-center gap-2">
-            <WifiOff className="h-4 w-4 text-amber-400 shrink-0" />
-            <span>
-              WebSocket stream is <span className="font-mono font-semibold">{wsStatus}</span>
-              {wsReconnectAttempt > 0 ? ` (reconnect attempt #${wsReconnectAttempt})` : ''}.
-              Real-time pushes paused until stream reconnects.
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border-2 border-[#1E293B] bg-[#F1F5F9] px-4 py-2.5 text-xs text-[#1E293B] pg-pop-shadow">
+          <div className="flex items-center gap-2.5">
+            <div className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#1E293B] bg-[#F472B6] text-white shrink-0">
+              <WifiOff className="h-4 w-4" strokeWidth={2.5} />
+            </div>
+            <span className="font-medium">
+              WebSocket stream is{' '}
+              <span className="font-mono font-bold uppercase bg-[#FBBF24] border border-[#1E293B] px-2 py-0.5 rounded-full">
+                {wsStatus}
+              </span>
+              {wsReconnectAttempt > 0
+                ? ` (reconnect attempt #${wsReconnectAttempt})`
+                : ''}
+              . Real-time pushes paused until stream reconnects.
             </span>
           </div>
           <button
             type="button"
             onClick={reconnectWs}
-            className="inline-flex items-center gap-1 rounded border border-amber-500/40 bg-amber-500/10 px-2.5 py-1 font-mono text-[11px] text-amber-200 hover:bg-amber-500/20 cursor-pointer"
+            className="pg-btn-secondary inline-flex items-center gap-1.5 px-3.5 py-1.5 font-mono text-[11px] min-h-[40px] cursor-pointer"
           >
-            <RefreshCw className="h-3 w-3" />
+            <RefreshCw className="h-3.5 w-3.5" strokeWidth={2.5} />
             Reconnect
           </button>
         </div>
       )}
 
       {error && (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-rose-500/40 bg-rose-950/30 px-4 py-2.5 text-xs text-rose-200">
-          <div className="flex items-center gap-2">
-            <AlertTriangle className="h-4 w-4 text-rose-400 shrink-0" />
-            <span>Backend error: {error}</span>
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border-2 border-[#1E293B] bg-[#F472B6]/20 px-4 py-3 text-xs text-[#1E293B] pg-pop-shadow">
+          <div className="flex items-center gap-2.5">
+            <div className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#1E293B] bg-[#F472B6] text-white shrink-0">
+              <AlertTriangle className="h-4 w-4" strokeWidth={2.5} />
+            </div>
+            <span className="font-bold">Backend error: {error}</span>
           </div>
           <button
             type="button"
             onClick={() => refreshAll()}
-            className="inline-flex items-center gap-1 rounded border border-rose-500/40 bg-rose-500/10 px-2.5 py-1 font-mono text-[11px] text-rose-200 hover:bg-rose-500/20 cursor-pointer"
+            className="pg-btn-candy inline-flex items-center gap-1.5 px-4 py-1.5 font-mono text-[11px] min-h-[40px] cursor-pointer"
           >
-            <RefreshCw className="h-3 w-3" />
+            <RefreshCw className="h-3.5 w-3.5" strokeWidth={2.5} />
             Retry
           </button>
         </div>

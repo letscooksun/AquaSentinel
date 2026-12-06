@@ -7,12 +7,16 @@ export function EmptyState({
   action,
 }) {
   return (
-    <div className="rounded-lg border border-dashed border-[#263854] bg-[#0f1724]/60 p-8 text-center flex flex-col items-center justify-center gap-2">
-      <div className="rounded-full bg-[#152033] p-2.5 text-slate-400">
-        <Icon className="h-5 w-5" />
+    <div className="rounded-2xl border-2 border-dashed border-[#CBD5E1] bg-white p-8 text-center flex flex-col items-center justify-center gap-3">
+      <div className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-[#1E293B] bg-[#FBBF24] text-[#1E293B] shadow-[3px_3px_0px_#1E293B]">
+        <Icon className="h-5 w-5" strokeWidth={2.5} />
       </div>
-      <h3 className="text-sm font-semibold text-slate-200">{title}</h3>
-      <p className="text-xs text-slate-400 max-w-md">{description}</p>
+      <h3 className="font-display text-lg font-bold text-[#1E293B]">
+        {title}
+      </h3>
+      <p className="text-xs font-medium text-[#64748B] max-w-md">
+        {description}
+      </p>
       {action && <div className="mt-2">{action}</div>}
     </div>
   )

@@ -90,16 +90,16 @@ export function LiveMonitoringPage() {
   )
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <div className="space-y-8">
+      <div className="pg-sticker-card p-5 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2">
-            <h1 className="text-lg font-semibold text-slate-100">
+          <div className="flex items-center gap-2.5">
+            <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#1E293B]">
               Live Sensor Monitoring
             </h1>
             {isDemoMode && <StatusBadge status="DEMO" />}
           </div>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs font-medium text-[#64748B] mt-0.5">
             Real-time waveform, FFT spectrum, and sampling telemetry updated via WebSocket.
           </p>
         </div>
@@ -107,7 +107,7 @@ export function LiveMonitoringPage() {
         <div className="flex items-center gap-2">
           <label
             htmlFor="live-device-select"
-            className="text-xs font-mono text-slate-400"
+            className="text-xs font-bold uppercase tracking-wide text-[#64748B]"
           >
             Sensor:
           </label>
@@ -115,7 +115,7 @@ export function LiveMonitoringPage() {
             id="live-device-select"
             value={activeDeviceId}
             onChange={(e) => setSelectedDeviceId(e.target.value)}
-            className="rounded-md border border-[#263854] bg-[#0f1724] px-3 py-1.5 text-xs font-mono text-slate-100 focus:border-cyan-400 focus:outline-none"
+            className="pg-input px-3 py-2 text-xs font-mono font-bold"
           >
             {sensors.length === 0 ? (
               <option value="">No registered sensors</option>
@@ -138,7 +138,7 @@ export function LiveMonitoringPage() {
         />
       ) : (
         <>
-          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
             <StatCard
               title="Sensor Connection"
               value={
@@ -163,6 +163,7 @@ export function LiveMonitoringPage() {
                 selectedSensor.last_seen_at
               )}`}
               icon={Cpu}
+              accent="good"
             />
 
             <StatCard
@@ -179,6 +180,7 @@ export function LiveMonitoringPage() {
                   : selectedSensor.pipeline_id
               }
               icon={Radio}
+              accent="cyan"
             />
 
             <StatCard
@@ -193,7 +195,7 @@ export function LiveMonitoringPage() {
                   : 'No batch received yet'
               }
               icon={Activity}
-              accent="cyan"
+              accent="warning"
             />
 
             <StatCard
@@ -216,16 +218,16 @@ export function LiveMonitoringPage() {
           </div>
 
           {latestReading && (
-            <div className="rounded-lg border border-[#1e2d44] bg-[#0f1724] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-              <span className="text-slate-400">
+            <div className="rounded-full border-2 border-[#1E293B] bg-[#1E293B] text-white px-5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs pg-pop-shadow">
+              <span className="text-[#CBD5E1]">
                 Last batch timestamp:{' '}
-                <span className="font-mono text-slate-200">
+                <span className="font-mono font-bold text-[#FBBF24]">
                   {formatTimestamp(latestReading.timestamp)}
                 </span>
               </span>
-              <span className="text-slate-400">
+              <span className="text-[#CBD5E1]">
                 Ingested at:{' '}
-                <span className="font-mono text-slate-200">
+                <span className="font-mono font-bold text-[#34D399]">
                   {formatTimestamp(latestReading.received_at)}
                 </span>
               </span>
@@ -238,66 +240,70 @@ export function LiveMonitoringPage() {
               description="No vibration batches have been received for this sensor yet."
             />
           ) : (
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               {/* Live Waveform */}
-              <section className="rounded-lg border border-[#1e2d44] bg-[#0f1724] p-4">
-                <div className="mb-3 flex items-center justify-between">
+              <section className="pg-sticker-card overflow-hidden">
+                <div className="bg-[#8B5CF6] border-b-2 border-[#1E293B] px-5 py-3 flex items-center justify-between text-white">
                   <div>
-                    <h2 className="text-sm font-semibold text-slate-100">
+                    <h2 className="font-display text-lg font-extrabold">
                       Latest Batch Waveform
                     </h2>
-                    <p className="text-xs text-slate-400">
-                      Time-domain piezoelectric signal ({formatUnitLabel(latestReading.signal_unit)})
+                    <p className="text-[11px] text-white/90">
+                      {formatUnitLabel(latestReading.signal_unit)}
                     </p>
                   </div>
                   {isDemoMode && <StatusBadge status="DEMO" />}
                 </div>
-                <div className="h-64">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <LineChart data={waveformData}>
-                      <CartesianGrid stroke="#1e2d44" strokeDasharray="3 3" />
-                      <XAxis
-                        dataKey="timeMs"
-                        stroke="#64748b"
-                        tick={{ fontSize: 10, fill: '#94a3b8' }}
-                        unit=" ms"
-                      />
-                      <YAxis
-                        stroke="#64748b"
-                        tick={{ fontSize: 10, fill: '#94a3b8' }}
-                        width={52}
-                      />
-                      <Tooltip
-                        contentStyle={{
-                          backgroundColor: '#0b111d',
-                          borderColor: '#2b3f5e',
-                          fontSize: '11px',
-                        }}
-                      />
-                      <Line
-                        type="monotone"
-                        dataKey="amplitude"
-                        name="Signal"
-                        stroke="#22d3ee"
-                        strokeWidth={1.6}
-                        dot={false}
-                        isAnimationActive={false}
-                      />
-                    </LineChart>
-                  </ResponsiveContainer>
+                <div className="p-4">
+                  <div className="h-64 rounded-xl border-2 border-[#E2E8F0] bg-[#FFFDF5] p-2">
+                    <ResponsiveContainer width="100%" height="100%">
+                      <LineChart data={waveformData}>
+                        <CartesianGrid stroke="#CBD5E1" strokeDasharray="4 4" />
+                        <XAxis
+                          dataKey="timeMs"
+                          stroke="#64748B"
+                          tick={{ fontSize: 10, fill: '#1E293B', fontWeight: 600 }}
+                          unit=" ms"
+                        />
+                        <YAxis
+                          stroke="#64748B"
+                          tick={{ fontSize: 10, fill: '#1E293B', fontWeight: 600 }}
+                          width={52}
+                        />
+                        <Tooltip
+                          contentStyle={{
+                            backgroundColor: '#FFFFFF',
+                            border: '2px solid #1E293B',
+                            borderRadius: '12px',
+                            boxShadow: '4px 4px 0px #1E293B',
+                            fontSize: '11px',
+                          }}
+                        />
+                        <Line
+                          type="monotone"
+                          dataKey="amplitude"
+                          name="Signal"
+                          stroke="#8B5CF6"
+                          strokeWidth={2.5}
+                          dot={false}
+                          isAnimationActive={false}
+                        />
+                      </LineChart>
+                    </ResponsiveContainer>
+                  </div>
                 </div>
               </section>
 
               {/* FFT Frequency Analysis */}
-              <section className="rounded-lg border border-[#1e2d44] bg-[#0f1724] p-4">
-                <div className="mb-3 flex items-center justify-between">
+              <section className="pg-sticker-featured overflow-hidden">
+                <div className="bg-[#F472B6] border-b-2 border-[#1E293B] px-5 py-3 flex items-center justify-between text-white">
                   <div>
-                    <h2 className="text-sm font-semibold text-slate-100">
+                    <h2 className="font-display text-lg font-extrabold">
                       Frequency Spectrum (FFT)
                     </h2>
-                    <p className="text-xs text-slate-400">
-                      Dominant frequency:{' '}
-                      <span className="font-mono text-cyan-300">
+                    <p className="text-[11px] text-white/95">
+                      Dominant:{' '}
+                      <span className="font-mono font-bold bg-[#1E293B] text-[#FBBF24] px-2 py-0.5 rounded-full">
                         {formatMetric(
                           latestReading.features?.dominant_frequency_hz,
                           2
@@ -308,97 +314,108 @@ export function LiveMonitoringPage() {
                   </div>
                   {isDemoMode && <StatusBadge status="DEMO" />}
                 </div>
-                {fftData.length === 0 ? (
-                  <EmptyState
-                    title="Insufficient samples for FFT"
-                    description="Batch sample count was below the minimum FFT window requirement."
-                  />
-                ) : (
-                  <div className="h-64">
+                <div className="p-4">
+                  {fftData.length === 0 ? (
+                    <EmptyState
+                      title="Insufficient samples for FFT"
+                      description="Batch sample count was below the minimum FFT window requirement."
+                    />
+                  ) : (
+                    <div className="h-64 rounded-xl border-2 border-[#E2E8F0] bg-[#FFFDF5] p-2">
+                      <ResponsiveContainer width="100%" height="100%">
+                        <BarChart data={fftData}>
+                          <CartesianGrid stroke="#CBD5E1" strokeDasharray="4 4" />
+                          <XAxis
+                            dataKey="freqHz"
+                            stroke="#64748B"
+                            tick={{ fontSize: 10, fill: '#1E293B', fontWeight: 600 }}
+                            unit=" Hz"
+                          />
+                          <YAxis
+                            stroke="#64748B"
+                            tick={{ fontSize: 10, fill: '#1E293B', fontWeight: 600 }}
+                            width={52}
+                          />
+                          <Tooltip
+                            contentStyle={{
+                              backgroundColor: '#FFFFFF',
+                              border: '2px solid #1E293B',
+                              borderRadius: '12px',
+                              boxShadow: '4px 4px 0px #1E293B',
+                              fontSize: '11px',
+                            }}
+                          />
+                          <Bar
+                            dataKey="magnitude"
+                            name="FFT Magnitude"
+                            fill="#F472B6"
+                            radius={[4, 4, 0, 0]}
+                            isAnimationActive={false}
+                          />
+                        </BarChart>
+                      </ResponsiveContainer>
+                    </div>
+                  )}
+                </div>
+              </section>
+
+              {/* Time-Series RMS History */}
+              <section className="lg:col-span-2 pg-sticker-card overflow-hidden">
+                <div className="bg-[#FBBF24] border-b-2 border-[#1E293B] px-5 py-3">
+                  <h2 className="font-display text-lg font-extrabold text-[#1E293B]">
+                    Time-Series Vibration History ({selectedSensor.device_id})
+                  </h2>
+                  <p className="text-xs font-medium text-[#1E293B]/80">
+                    Batch-by-batch RMS and Peak-to-Peak amplitude progression
+                  </p>
+                </div>
+                <div className="p-4">
+                  <div className="h-56 rounded-xl border-2 border-[#E2E8F0] bg-[#FFFDF5] p-2">
                     <ResponsiveContainer width="100%" height="100%">
-                      <BarChart data={fftData}>
-                        <CartesianGrid stroke="#1e2d44" strokeDasharray="3 3" />
+                      <AreaChart data={historySeries}>
+                        <CartesianGrid stroke="#CBD5E1" strokeDasharray="4 4" />
                         <XAxis
-                          dataKey="freqHz"
-                          stroke="#64748b"
-                          tick={{ fontSize: 10, fill: '#94a3b8' }}
-                          unit=" Hz"
+                          dataKey="time"
+                          stroke="#64748B"
+                          tick={{ fontSize: 11, fill: '#1E293B', fontWeight: 600 }}
                         />
                         <YAxis
-                          stroke="#64748b"
-                          tick={{ fontSize: 10, fill: '#94a3b8' }}
+                          stroke="#64748B"
+                          tick={{ fontSize: 11, fill: '#1E293B', fontWeight: 600 }}
                           width={52}
                         />
                         <Tooltip
                           contentStyle={{
-                            backgroundColor: '#0b111d',
-                            borderColor: '#2b3f5e',
+                            backgroundColor: '#FFFFFF',
+                            border: '2px solid #1E293B',
+                            borderRadius: '12px',
+                            boxShadow: '4px 4px 0px #1E293B',
                             fontSize: '11px',
                           }}
                         />
-                        <Bar
-                          dataKey="magnitude"
-                          name="FFT Magnitude"
-                          fill="#38bdf8"
+                        <Area
+                          type="monotone"
+                          dataKey="rms"
+                          name="RMS"
+                          stroke="#8B5CF6"
+                          strokeWidth={2.5}
+                          fill="#8B5CF6"
+                          fillOpacity={0.2}
                           isAnimationActive={false}
                         />
-                      </BarChart>
+                        <Area
+                          type="monotone"
+                          dataKey="peakToPeak"
+                          name="Peak-to-Peak"
+                          stroke="#34D399"
+                          strokeWidth={2}
+                          fill="#34D399"
+                          fillOpacity={0.2}
+                          isAnimationActive={false}
+                        />
+                      </AreaChart>
                     </ResponsiveContainer>
                   </div>
-                )}
-              </section>
-
-              {/* Time-Series RMS History */}
-              <section className="lg:col-span-2 rounded-lg border border-[#1e2d44] bg-[#0f1724] p-4">
-                <div className="mb-3">
-                  <h2 className="text-sm font-semibold text-slate-100">
-                    Time-Series Vibration History ({selectedSensor.device_id})
-                  </h2>
-                  <p className="text-xs text-slate-400">
-                    Batch-by-batch RMS and Peak-to-Peak amplitude progression
-                  </p>
-                </div>
-                <div className="h-56">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <AreaChart data={historySeries}>
-                      <CartesianGrid stroke="#1e2d44" strokeDasharray="3 3" />
-                      <XAxis
-                        dataKey="time"
-                        stroke="#64748b"
-                        tick={{ fontSize: 11, fill: '#94a3b8' }}
-                      />
-                      <YAxis
-                        stroke="#64748b"
-                        tick={{ fontSize: 11, fill: '#94a3b8' }}
-                        width={52}
-                      />
-                      <Tooltip
-                        contentStyle={{
-                          backgroundColor: '#0b111d',
-                          borderColor: '#2b3f5e',
-                          fontSize: '11px',
-                        }}
-                      />
-                      <Area
-                        type="monotone"
-                        dataKey="rms"
-                        name="RMS"
-                        stroke="#22d3ee"
-                        fill="#22d3ee"
-                        fillOpacity={0.15}
-                        isAnimationActive={false}
-                      />
-                      <Area
-                        type="monotone"
-                        dataKey="peakToPeak"
-                        name="Peak-to-Peak"
-                        stroke="#f59e0b"
-                        fill="#f59e0b"
-                        fillOpacity={0.08}
-                        isAnimationActive={false}
-                      />
-                    </AreaChart>
-                  </ResponsiveContainer>
                 </div>
               </section>
             </div>
